@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FACE Prep · Student Details Registration</title>
+  <style>
+    :root {
+      --fp-blue: #0a66c2;
+      --fp-blue-dark: #064a8f;
+      --fp-teal: #06b6d4;
+      --fp-teal-dark: #0891b2;
+      --fp-ink: #0f2740;
+      --fp-grey: #64748b;
+      --fp-line: #e2e8f0;
+      --fp-bg: #eef3f9;
+      --fp-card: #ffffff;
+      --fp-error: #dc2626;
+      --fp-success: #16a34a;
+      --fp-radius: 14px;
+      --fp-shadow: 0 18px 50px -20px rgba(10, 102, 194, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--fp-ink);
+      background:
+        radial-gradient(1100px 500px at 8% -10%, rgba(6, 182, 212, 0.18), transparent 60%),
+        radial-gradient(1000px 520px at 100% 0%, rgba(10, 102, 194, 0.20), transparent 55%),
+        var(--fp-bg);
+      min-height: 100vh;
+      padding: 32px 16px 56px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* ---------- Header ---------- */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-left: 4px;
+    }
+
+    .brand .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--fp-blue), var(--fp-teal));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 10px 24px -8px rgba(10, 102, 194, 0.6);
+      letter-spacing: -0.5px;
+    }
+
+    .brand .brand-text strong {
+      font-size: 18px;
+      letter-spacing: -0.3px;
+      display: block;
+    }
+
+    .brand .brand-text span {
+      font-size: 12.5px;
+      color: var(--fp-grey);
+      font-weight: 500;
+    }
+
+    /* ---------- Card ---------- */
+    .card {
+      background: var(--fp-card);
+      border-radius: var(--fp-radius);
+      box-shadow: var(--fp-shadow);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .card-head {
+      background: linear-gradient(135deg, var(--fp-blue-dark), var(--fp-blue) 55%, var(--fp-teal));
+      color: #fff;
+      padding: 30px 32px;
+      position: relative;
+    }
+
+    .card-head::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px 160px at 92% -40%, rgba(255, 255, 255, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    .card-head h1 {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .card-head p {
+      font-size: 14px;
+      opacity: 0.92;
+      margin-top: 6px;
+    }
+
+    form {
+      padding: 28px 32px 32px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: var(--fp-ink);
+    }
+
+    .field label .req {
+      color: var(--fp-teal-dark);
+      margin-left: 2px;
+    }
+
+    .field .hint {
+      font-weight: 400;
+      color: var(--fp-grey);
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
+    .control {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .control .ico {
+      position: absolute;
+      left: 13px;
+      width: 18px;
+      height: 18px;
+      color: var(--fp-grey);
+      pointer-events: none;
+    }
+
+    input,
+    select {
+      width: 100%;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--fp-ink);
+      padding: 12px 14px 12px 40px;
+      border: 1.5px solid var(--fp-line);
+      border-radius: 10px;
+      background: #fff;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s;
+      outline: none;
+      appearance: none;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    input::placeholder {
+      color: #aab4c2;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--fp-blue);
+      box-shadow: 0 0 0 4px rgba(10, 102, 194, 0.14);
+    }
+
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      right: 15px;
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid var(--fp-grey);
+      border-bottom: 2px solid var(--fp-grey);
+      transform: rotate(45deg) translateY(-2px);
+      pointer-events: none;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .err-msg {
+      display: none;
+      color: var(--fp-error);
+      font-size: 12px;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .field.invalid input,
+    .field.invalid select {
+      border-color: var(--fp-error);
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.10);
+    }
+
+    .field.invalid .err-msg {
+      display: block;
+    }
+
+    /* ---------- Submit ---------- */
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 20px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--fp-blue), var(--fp-teal-dark));
+      box-shadow: 0 14px 30px -12px rgba(10, 102, 194, 0.7);
+      transition: transform .12s ease, box-shadow .15s ease, opacity .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 34px -12px rgba(10, 102, 194, 0.75);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.45);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ---------- Banner / states ---------- */
+    .banner {
+      margin: 0 0 22px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .banner.warn {
+      display: flex;
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+    }
+
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 46px 32px 50px;
+    }
+
+    .success-state .check {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--fp-teal), var(--fp-success));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 32px -10px rgba(22, 163, 74, 0.55);
+      animation: pop .4s ease;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(.6);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .success-state h2 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .success-state p {
+      color: var(--fp-grey);
+      font-size: 14.5px;
+      max-width: 380px;
+      margin: 0 auto 22px;
+    }
+
+    .ghost-btn {
+      background: #fff;
+      border: 1.5px solid var(--fp-line);
+      color: var(--fp-blue);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+
+    .ghost-btn:hover {
+      border-color: var(--fp-blue);
+      background: #f4f9ff;
+    }
+
+    .foot {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--fp-grey);
+    }
+
+    .foot a {
+      color: var(--fp-blue);
+      text-decoration: none;
+    }
+
+    @media (max-width: 520px) {
+      .row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .card-head,
+      form {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      body {
+        padding-top: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+
+    <div class="brand">
+      <div class="logo">Fp</div>
+      <div class="brand-text">
+        <strong>FACE Prep</strong>
+        <span>Student Details Registration</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h1>Student Registration</h1>
+        <p>Fill in your details below. Fields marked with <strong>*</strong> are required.</p>
+      </div>
+
+      <!-- Warning shown only if the script URL is not configured yet -->
+      <div id="configBanner" class="banner warn" style="margin:18px 32px 0;">
+        <span>&#9888;</span>
+        <span>This form isn't connected yet. Open the file and paste your Web App URL into <code>SCRIPT_URL</code> (see
+          the Setup Guide).</span>
+      </div>
+
+      <form id="studentForm" novalidate>
+        <div class="field" data-field>
+          <label for="name">Full Name <span class="req">*</span></label>
+          <div class="control">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <input type="text" id="name" name="name" placeholder="e.g. Priya Sharma" autocomplete="name" />
+          </div>
+          <div class="err-msg">Please enter your full name.</div>
+        </div>
+
+        <div class="row">
+          <div class="field" data-field>
+            <label for="department">Department <span class="req">*</span></label>
+            <div class="control select-wrap">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18" />
+                <path d="M5 21V7l8-4v18" />
+                <path d="M19 21V11l-6-4" />
+              </svg>
+              <select id="department" name="department">
+                <option value="" disabled selected>Select department</option>
+                <option value="CSE">CSE</option>
+                <option value="IT">IT</option>
+                <option value="ECE">ECE</option>
+                <option value="EEE">EEE</option>
+                <option value="MECH">MECH</option>
+                <option value="CIVIL">CIVIL</option>
+              </select>
+            </div>
+            <div class="err-msg">Please select your department.</div>
+          </div>
+
+          <div class="field" data-field>
+            <label for="year">Year <span class="req">*</span></label>
+            <div class="control select-wrap">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              <select id="year" name="year">
+                <option value="" disabled selected>Select year</option>
+                <option value="First">First</option>
+                <option value="Second">Second</option>
+                <option value="Third">Third</option>
+                <option value="Fourth">Fourth</option>
+              </select>
+            </div>
+            <div class="err-msg">Please select your year.</div>
+          </div>
+        </div>
+
+        <div class="field" data-field>
+          <label for="college">College <span class="hint">(full name)</span> <span class="req">*</span></label>
+          <div class="control">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+            <input type="text" id="college" name="college"
+              placeholder="e.g. Anna University, College of Engineering Guindy" autocomplete="organization" />
+          </div>
+          <div class="err-msg">Please enter your college's full name.</div>
+        </div>
+
+        <div class="field" data-field>
+          <label for="github">GitHub Profile Link <span class="req">*</span></label>
+          <div class="control">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z" />
+            </svg>
+            <input type="url" id="github" name="github" placeholder="https://github.com/your-username"
+              autocomplete="off" />
+          </div>
+          <div class="err-msg">Enter a valid GitHub URL (e.g. https://github.com/username).</div>
+        </div>
+
+        <div class="field" data-field>
+          <label for="leetcode">LeetCode Profile Link <span class="req">*</span></label>
+          <div class="control">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13.5 3 6 11l4.5 4.8" />
+              <path d="M9 13.5h9" />
+              <path d="m16 19-3 2" />
+            </svg>
+            <input type="url" id="leetcode" name="leetcode" placeholder="https://leetcode.com/u/your-username"
+              autocomplete="off" />
+          </div>
+          <div class="err-msg">Enter a valid LeetCode URL (e.g. https://leetcode.com/u/username).</div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="spinner" id="spinner"></span>
+          <span id="btnLabel">Submit Details</span>
+        </button>
+      </form>
+
+      <!-- Success view -->
+      <div class="success-state" id="successState">
+        <div class="check">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#fff" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </div>
+        <h2>Details submitted!</h2>
+        <p>Thanks &mdash; your details have been recorded successfully. You're all set.</p>
+        <button class="ghost-btn" id="anotherBtn">Submit another response</button>
+      </div>
+    </div>
+
+    <p class="foot">Powered by <strong>FacePrep</strong> &middot; Your details are saved securely to our records.</p>
+  </div>
+
+  <script>
+    /* ============================================================
+       CONFIGURATION
+       Paste your Google Apps Script Web App URL between the quotes
+       below. See the Setup Guide for step-by-step instructions.
+       ============================================================ */
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxjQ56aeEVJhS28wgnRZEtLSGVmo_5syIFtMJIafNmJn3WwAil8olOeE31lni6giU92tg/exec";
+    /* ============================================================ */
+
+    const form = document.getElementById("studentForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const spinner = document.getElementById("spinner");
+    const btnLabel = document.getElementById("btnLabel");
+    const successState = document.getElementById("successState");
+    const configBanner = document.getElementById("configBanner");
+
+    const isConfigured = SCRIPT_URL && SCRIPT_URL.indexOf("script.google.com") !== -1;
+    if (isConfigured) configBanner.style.display = "none";
+
+    // --- Validation rules ---
+    function validators(id, value) {
+      value = (value || "").trim();
+      if (!value) return false;
+      if (id === "github") return /^https?:\/\/(www\.)?github\.com\/.+/i.test(value);
+      if (id === "leetcode") return /^https?:\/\/(www\.)?leetcode\.com\/.+/i.test(value);
+      return true;
+    }
+
+    function getField(el) { return el.closest("[data-field]"); }
+
+    function validateField(el) {
+      const ok = validators(el.id, el.value);
+      const field = getField(el);
+      if (field) field.classList.toggle("invalid", !ok);
+      return ok;
+    }
+
+    // Live-clear errors as the user fixes them
+    ["name", "department", "year", "college", "github", "leetcode"].forEach(function (id) {
+      const el = document.getElementById(id);
+      const evt = (el.tagName === "SELECT") ? "change" : "input";
+      el.addEventListener(evt, function () {
+        const field = getField(el);
+        if (field && field.classList.contains("invalid")) validateField(el);
+      });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const ids = ["name", "department", "year", "college", "github", "leetcode"];
+      let firstInvalid = null;
+      let allValid = true;
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        const ok = validateField(el);
+        if (!ok) { allValid = false; if (!firstInvalid) firstInvalid = el; }
+      });
+
+      if (!allValid) {
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      if (!isConfigured) {
+        configBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+        configBanner.animate(
+          [{ transform: "translateX(0)" }, { transform: "translateX(-6px)" },
+          { transform: "translateX(6px)" }, { transform: "translateX(0)" }],
+          { duration: 280 }
+        );
+        return;
+      }
+
+      // --- Submit ---
+      setLoading(true);
+
+      const params = new URLSearchParams();
+      params.append("name", document.getElementById("name").value.trim());
+      params.append("department", document.getElementById("department").value);
+      params.append("year", document.getElementById("year").value);
+      params.append("college", document.getElementById("college").value.trim());
+      params.append("github", document.getElementById("github").value.trim());
+      params.append("leetcode", document.getElementById("leetcode").value.trim());
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString()
+      })
+        .then(function () {
+          // no-cors responses are opaque; a resolved promise means the
+          // request was delivered to Apps Script.
+          showSuccess();
+        })
+        .catch(function () {
+          setLoading(false);
+          alert("Sorry, something went wrong submitting your details. Please check your connection and try again.");
+        });
+    });
+
+    function setLoading(loading) {
+      submitBtn.disabled = loading;
+      spinner.style.display = loading ? "inline-block" : "none";
+      btnLabel.textContent = loading ? "Submitting..." : "Submit Details";
+    }
+
+    function showSuccess() {
+      form.style.display = "none";
+      successState.style.display = "block";
+      successState.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    document.getElementById("anotherBtn").addEventListener("click", function () {
+      form.reset();
+      document.querySelectorAll("[data-field]").forEach(function (f) { f.classList.remove("invalid"); });
+      setLoading(false);
+      successState.style.display = "none";
+      form.style.display = "block";
+      document.getElementById("name").focus();
+    });
+  </script>
+</body>
+
+</html>
